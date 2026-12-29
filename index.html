@@ -1,745 +1,552 @@
----
-layout: default
-title: Priscilla Lopez — Director of Information Security
-description: I build security programs from zero that pass audits and earn trust. Nine domains, SOC 2 Type II, HIPAA, NIST 800-171, zero major findings. CISSP, GCPN, USAF veteran. Phoenix, Arizona.
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priscilla Lopez — Director of Information Security</title>
+  <meta name="description" content="Security leader who builds programs from zero. CISSP, GCPN, USAF veteran.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+/* ============ TOKENS ============ */
+:root {
+  --bg-primary: #F7FAFD;
+  --bg-secondary: #EEF2F7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f4f8;
+  --accent: #B8860B;
+  --accent-hover: #8F6908;
+  --accent-dim: rgba(184, 134, 11, 0.08);
+  --accent-border: rgba(184, 134, 11, 0.2);
+  --text-primary: #15233D;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  --border: rgba(21, 35, 61, 0.08);
+  --shadow: 0 1px 3px rgba(21, 35, 61, 0.06), 0 1px 2px rgba(21, 35, 61, 0.04);
+  --shadow-hover: 0 4px 12px rgba(21, 35, 61, 0.08), 0 2px 4px rgba(21, 35, 61, 0.04);
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --max-width: 1100px;
+  --radius: 8px;
+}
 
-<!-- ====== HERO ====== -->
-<section class="hero" id="home">
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.85; }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(247, 250, 253, 0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; height: 4rem;
+}
+.nav-logo { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 500; color: var(--accent); letter-spacing: 0.05em; }
+.nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text-primary); opacity: 1; }
+.nav-cta { background: var(--accent); color: #ffffff !important; padding: 0.5rem 1.25rem; border-radius: 6px; font-weight: 600 !important; }
+.nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text-secondary); border-radius: 2px; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 0 4rem; text-align: center; }
+.hero-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin: 0 auto 2rem; border: 3px solid var(--accent-border); box-shadow: 0 4px 20px rgba(21, 35, 61, 0.1); }
+.hero-label { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-hover); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.hero-name { font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 700; line-height: 1.05; margin-bottom: 1.25rem; }
+.hero-tagline { font-size: clamp(1.15rem, 2.5vw, 1.5rem); color: var(--text-secondary); line-height: 1.5; margin-bottom: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero-sub { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 2.5rem; }
+.hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+.hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 700px; margin: 0 auto; padding-top: 3rem; border-top: 1px solid var(--border); }
+.stat { text-align: center; }
+.stat-num { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+.stat-label { display: block; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.25rem; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em; transition: all 0.2s; }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); opacity: 1; }
+.btn-outline { border: 1px solid var(--accent-border); color: var(--accent); background: transparent; }
+.btn-outline:hover { background: var(--accent-dim); opacity: 1; }
+.btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
+.btn-icon-arrow { width: 14px; height: 14px; }
+
+/* SECTIONS */
+.section { padding: 6rem 0; }
+.section-alt { background: var(--bg-secondary); }
+.section-label { display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+.section h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 1rem; line-height: 1.15; }
+.section-intro { color: var(--text-secondary); max-width: 550px; margin-bottom: 3rem; font-size: 1.05rem; }
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: start; }
+.about-content p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 1.05rem; }
+.about-content h2 { margin-bottom: 1.5rem; }
+.about-credentials { padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.cred-group { margin-bottom: 1.5rem; }
+.cred-group:last-child { margin-bottom: 0; }
+.cred-group h3 { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.cred-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cred-tag { font-family: var(--font-mono); font-size: 0.8rem; padding: 0.35rem 0.75rem; background: var(--accent-dim); color: var(--accent-hover); border-radius: 4px; border: 1px solid var(--accent-border); }
+.cred-line { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.35rem; }
+
+/* POSITIONING */
+.positioning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.positioning-card { padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.positioning-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); }
+.positioning-card ul { list-style: none; }
+.positioning-card li { font-size: 0.95rem; color: var(--text-secondary); padding: 0.4rem 0; padding-left: 1.25rem; position: relative; }
+.positioning-card li::before { content: ''; position: absolute; left: 0; top: 0.85rem; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.card-not li::before { background: var(--text-muted); }
+
+/* JOURNEY */
+.journey-timeline { position: relative; max-width: 800px; margin: 0 auto; padding-left: 2rem; }
+.journey-timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--accent-border); }
+.journey-item { position: relative; margin-bottom: 2rem; padding-left: 2rem; }
+.journey-item:last-child { margin-bottom: 0; }
+.journey-item::before { content: ''; position: absolute; left: -2rem; top: 0.5rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-primary); border: 2px solid var(--accent); z-index: 1; }
+.journey-item.current::before { background: var(--accent); }
+.journey-date { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-hover); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.25rem; }
+.journey-role { font-weight: 700; font-size: 1rem; margin-bottom: 0.15rem; }
+.journey-org { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+.journey-detail { font-size: 0.85rem; color: var(--text-muted); }
+
+/* WRITING */
+.writing-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+.writing-featured { padding: 2.5rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.writing-featured h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.writing-featured .writing-tagline { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-hover); letter-spacing: 0.05em; margin-bottom: 1rem; }
+.writing-featured p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.community-list { list-style: none; }
+.community-list li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: var(--text-secondary); }
+.community-list li:last-child { border-bottom: none; }
+.community-highlight { color: var(--accent-hover); font-weight: 600; }
+
+/* EXPERTISE */
+.expertise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.expertise-card { padding: 1.5rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
+.expertise-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.expertise-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.expertise-tools { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; font-family: var(--font-mono); }
+
+/* PROJECTS */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+.project-card { padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); display: flex; flex-direction: column; transition: box-shadow 0.2s; }
+.project-card:hover { box-shadow: var(--shadow-hover); }
+.project-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.project-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
+.project-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; flex: 1; margin-bottom: 1.25rem; }
+.project-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; color: var(--accent); margin-top: auto; }
+.project-link .btn-icon-arrow { opacity: 0; transition: opacity 0.2s, transform 0.2s; }
+.project-link:hover .btn-icon-arrow { opacity: 1; transform: translate(2px, -2px); }
+
+/* NEWSLETTER */
+.newsletter-block { text-align: center; max-width: 600px; margin: 0 auto; }
+.newsletter-desc { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2rem; }
+
+/* CONTACT */
+.contact-block { text-align: center; max-width: 600px; margin: 0 auto; }
+.contact-desc { color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 2.5rem; }
+.contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.contact-link { display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-weight: 500; font-size: 0.95rem; padding: 0.75rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); transition: all 0.2s; }
+.contact-link:hover { color: var(--accent-hover); border-color: var(--accent-border); background: var(--accent-dim); opacity: 1; box-shadow: var(--shadow-hover); }
+.contact-icon { width: 18px; height: 18px; }
+
+/* FOOTER */
+.footer { padding: 2rem 0; border-top: 1px solid var(--border); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; }
+.footer-brand { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.05em; }
+.footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ANIMATIONS */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; }
+  .nav-links { position: fixed; top: 4rem; left: 0; right: 0; bottom: 0; background: rgba(247, 250, 253, 0.98); flex-direction: column; justify-content: center; gap: 2rem; transform: translateX(100%); transition: transform 0.3s ease; }
+  .nav-links.open { transform: translateX(0); }
+  .nav-links a { font-size: 1.1rem; }
+  .hero { min-height: auto; padding: 7rem 0 3rem; }
+  .hero-name { font-size: 2.5rem; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .positioning-grid { grid-template-columns: 1fr; }
+  .writing-grid { grid-template-columns: 1fr; }
+  .expertise-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .section { padding: 4rem 0; }
+  .footer-inner { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+@media (max-width: 480px) {
+  .expertise-grid { grid-template-columns: 1fr; }
+  .contact-links { flex-direction: column; align-items: center; }
+}
+  </style>
+</head>
+<body>
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+  </symbol>
+  <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+  </symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+  </symbol>
+  <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m7 7 10 10M8 17h9V8"/>
+  </symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">PL</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
   <div class="container">
-    <div class="hero-content fade-up">
-      <span class="hero-label">Security Leader · USAF Veteran · CISSP &amp; GCPN</span>
-      <h1><br>I <em>build</em> security programs</h1> 
-      <h2>from scratch with lean teams, pass audits quickly, and personally defend the work to clients.</h2>
-      <h2>Then I translate them for the people who pay for them.</h2>
-      <p class="hero-description">
-        Director of Information Security at an MDR provider running 24/7 SOC operations worldwide.
-        Nine security domains, built from zero, with a lean team through 174% company growth.
-        SOC 2 Type II, HIPAA, and NIST 800-171 with zero major findings.
-        <br><br>
-        Founder of Security Translated: the newsletter for the people who build security
-        and the people who fund it.
-      </p>
-      <div class="hero-image">
-        <img src="/assets/images/profile.png" alt="Priscilla Lopez">
+    <img src="assets/img/headshot.jpg" alt="Priscilla Lopez" class="hero-photo" onerror="this.style.display='none'">
+    <div class="hero-label">Director of Information Security &middot; DBM Global</div>
+    <h1 class="hero-name">Priscilla Lopez</h1>
+    <p class="hero-tagline">I find the gaps.<br>Then I close them.</p>
+    <p class="hero-sub">CISSP &middot; GCPN &middot; USAF Veteran</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary">Work With Me</a>
+      <a href="https://www.linkedin.com/in/intheclouds4sure/" class="btn btn-outline" target="_blank" rel="noopener">
+        <svg class="btn-icon"><use href="#icon-linkedin"/></svg>
+        Connect
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">13+</span>
+        <span class="stat-label">Years in Security</span>
       </div>
-      <div class="hero-cta">
-        <a href="#positioning" class="btn btn-primary">Start here →</a>
-        <a href="#security-translated" class="btn btn-secondary">Read Security Translated</a>
-        <a href="#projects" class="btn btn-secondary">See my work</a>
-        <a href="#contact" class="btn btn-secondary">Get in touch</a>
+      <div class="stat">
+        <span class="stat-num">300+</span>
+        <span class="stat-label">Global Customers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Audit Findings</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">900+</span>
+        <span class="stat-label">Users Served</span>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ====== POSITIONING ====== -->
-<section id="positioning">
-  <div class="container">
-    <span class="section-label">Straight answers</span>
-    <h2 class="section-title">Before you read further.</h2>
-
-    <div class="pos-grid stagger-children">
-
-      <div class="pos fade-up">
-        <h3>Who I am</h3>
-        <p>
-          A security leader who builds programs from zero and won't build them any way but right.
-          Nearly two decades across the Air Force, system administration, IT, three university classrooms, my own consultancy,
-          and now an MDR provider. <strong>Budget conversations and bash terminals, same day.</strong>
-        </p>
-      </div>
-
-      <div class="pos not fade-up">
-        <h3>Who I'm not</h3>
-        <p>
-          Not a vendor. Not a consultant selling you a maturity model you'll never staff. Not a GRC
-          director who can't open a terminal, and not a pentester who can't write an executive
-          summary. <strong>I don't do security theater, and I won't sell you shelfware.</strong>
-        </p>
-      </div>
-
-      <div class="pos fade-up">
-        <h3>What I bring</h3>
-        <p>
-          <strong>Nine security domains built from zero.</strong> SOC 2 Type II, HIPAA, and NIST
-          800-171 with zero major findings. CMMC Level 2 to 95% on first assessment. A lean team
-          through 174% growth with zero consultant support. Audit passes on first try. 96% of
-          standing privileged access eliminated. 37 policies written and used, not inherited.
-        </p>
-      </div>
-
-      <div class="pos not fade-up">
-        <h3>Why that's different</h3>
-        <p>
-          Most security leaders inherit a program and patch it. I've built from zero as the main
-          security person in the room. Also taught it for a decade,
-          which is why <strong>I can explain it to an executive, an engineer, and an auditor in the
-          same afternoon.</strong>
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<hr class="section-divider">
-
-<!-- ====== ABOUT ====== -->
-<section id="about">
+<section class="section" id="about">
   <div class="container">
     <div class="about-grid">
-      <div class="about-text fade-up">
+      <div class="about-content">
         <span class="section-label">About</span>
-        <h2 class="section-title">Why 'Ciber Cazadora' and why Security Translated.</h2>
-
-        <p>
-          It started with a Commodore 64. I didn't play games on it. I took it apart, figured out
-          how it worked, and put it back together. That instinct never left.
-        </p>
-        <p>
-          Six years in the Air Force taught me to lead when the situation is unclear. A decade
-          teaching cybersecurity at three universities taught me to make risk make sense for any
-          audience. Running my own consultancy and break/fix company in Hawai'i taught me that every engagement is
-          personal when your name is on the door.
-        </p>
-        <p>
-          Today I'm Director of Information Security at Lumifi Cyber, where I built the program
-          from bare bones. The numbers are above; the part that matters is that none of it existed
-          before, and it held up under audit.
-        </p>
-        <p>
-          The handle "Ciber Cazadora" means cyber huntress. I proactively look for security gaps caused by people, in poor processes, and found in technology. 
-        </p>
-        <p>
-          Security done right gives companies permission to grow. A mature program isn't overhead,
-          it's a competitive advantage. 
-        </p>
-        <p>
-          Security Translated is the other side of that. After years of turning risk into budget
-          language, then going back to the terminal to actually fix things, I started writing it
-          down. Most security content serves one audience. Mine serves two.
-        </p>
-        <p>
-          I mentor through WiCyS. I work on projects in my home lab, help my husband with his business, participate in CTFs, or sharpen my skills in HTB or THM. 
-          When I need a break from technology, I'm baking, painting, drawing, maintaining my health, or binging Netflix with the family.
-        </p>
+        <h2>Veteran. Builder. Huntress.</h2>
+        <p>I started as an ammo troop in the Air Force. Taught cybersecurity at three universities. Founded an IT company in Hawai'i. Built and secured infrastructure for a K-12 boarding school. Ran security operations at a 24/7 MDR provider serving 300+ clients. Now I direct information security at DBM Global, a 4,000-person construction and engineering firm.</p>
+        <p>I walk into inherited programs, find what's missing, and fix it. New processes, tighter controls, real accountability. I turn audit nightmares into clean reports and messy environments into defended ones.</p>
+        <p>I write <a href="https://securitytranslated.substack.com" target="_blank" rel="noopener">Security Translated</a>, a newsletter that bridges the executive suite and the engineering floor. I compete in CTFs, sharpen offense skills on Hack The Box, and stay active in WiCyS and (ISC)&sup2;.</p>
       </div>
+      <div class="about-credentials">
+        <div class="cred-group">
+          <h3>Certifications</h3>
+          <div class="cred-tags">
+            <span class="cred-tag">CISSP</span>
+            <span class="cred-tag">CEH</span>
+            <span class="cred-tag">GCPN</span>
+            <span class="cred-tag">CHFI</span>
+            <span class="cred-tag">GFACT</span>
+            <span class="cred-tag">Network+</span>
+          </div>
+        </div>
+        <div class="cred-group">
+          <h3>Education</h3>
+          <p class="cred-line">M.S. Info Security &amp; Assurance, WGU</p>
+          <p class="cred-line">B.S. Computer &amp; Info Technology, UMUC</p>
+          <p class="cred-line">A.S. Munitions Systems, CCAF</p>
+        </div>
+        <div class="cred-group">
+          <h3>Community</h3>
+          <p class="cred-line">WiCyS Member</p>
+          <p class="cred-line">(ISC)&sup2; Member</p>
+          <p class="cred-line">CyberPatriots Mentor (AFA)</p>
+        </div>
+      </div>
+    </div>
 
-      <!-- Stats -->
-      <div class="about-stats stagger-children">
-        <div class="stat fade-up">
-          <div class="stat-number">0</div>
-          <div class="stat-label">Major findings across SOC 2 Type II, HIPAA, NIST 800-171</div>
-        </div>
-        <div class="stat fade-up">
-          <div class="stat-number">9</div>
-          <div class="stat-label">Security domains built from zero</div>
-        </div>
-        <div class="stat fade-up">
-          <div class="stat-number">95%</div>
-          <div class="stat-label">CMMC Level 2 alignment on first assessment</div>
-        </div>
-        <div class="stat fade-up">
-          <div class="stat-number">6 yrs</div>
-          <div class="stat-label">USAF, Secret clearance, zero safety or compliance failures</div>
-        </div>
+    <div class="positioning-grid">
+      <div class="positioning-card">
+        <h3>Who I Am</h3>
+        <ul>
+          <li>A security leader who still writes Python and KQL</li>
+          <li>An operator who translates risk into dollars for executives</li>
+          <li>A veteran who builds under constraints, not around them</li>
+          <li>A teacher at heart; I make complex things clear</li>
+        </ul>
+      </div>
+      <div class="positioning-card card-not">
+        <h3>Who I'm Not</h3>
+        <ul>
+          <li>A checkbox auditor who calls compliance "done"</li>
+          <li>A slide-deck strategist who never touches a terminal</li>
+          <li>A vendor evangelist selling the tool of the month</li>
+          <li>Someone who talks more than ships</li>
+        </ul>
+      </div>
+      <div class="positioning-card">
+        <h3>What You Get</h3>
+        <ul>
+          <li>Honest assessments, even when they're uncomfortable</li>
+          <li>Programs that survive audits and actual attacks</li>
+          <li>Someone who speaks board and bash equally well</li>
+          <li>A builder who documents everything she ships</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ====== WRITING ====== -->
-<section id="security-translated">
+<section class="section section-alt" id="journey">
   <div class="container">
-    <span class="section-label">Writing</span>
-    <h2 class="section-title">Security Translated.</h2>
-    <p class="section-subtitle">
-      Every issue does two jobs: a framework the people funding security will understand, and
-      something the people building it can actually ship. No vendor pitches. No rehashed press
-      releases.
-    </p>
-    <p class="section-subtitle">
-      Twelve pillars: translating cyber to the executive, GRC, GRC engineering, AI in security,
-      DevSecOps, container and cloud-native security, penetration testing and red teaming, code
-      review and application security, vulnerability management, security architecture and
-      strategy, incident response and threat detection, and security operations and team building.
-    </p>
-
-    <!-- Substack RSS feed -->
-    <div id="substack-posts">
-      <div class="blog-grid stagger-children"></div>
-    </div>
-
-    <p>
-      Free to subscribe. Read it on
-      <a href="https://securitytranslated.substack.com" target="_blank" rel="noopener">Substack</a>.
-    </p>
-<script>
-      <!-- Lead magnet callout. Uses the .st-callout classes from the stylesheet. -->
-
-  // Replace with your actual Substack RSS feed URL
-  const rssUrl = 'https://securitytranslated.substack.com/feed'; 
-  // Convert RSS to JSON to read it with JavaScript
-  const apiGrid = `https://rss2json.com{encodeURIComponent(rssUrl)}`;
-
-  fetch(apiGrid)
-    .then(response => response.json())
-    .then(data => {
-      if (data.status === 'ok') {
-        let html = '<ul>';
-        // Displays the 5 most recent posts
-        data.items.slice(0, 5).forEach(item => {
-          const pubDate = new Date(item.pubDate).toLocaleDateString();
-          html += `<li>
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer"><strong>${item.title}</strong></a> 
-            <small>(${pubDate})</small>
-          </li>`;
-        });
-        html += '</ul>';
-        document.getElementById('substack-posts').innerHTML = html;
-      } else {
-        document.getElementById('substack-posts').innerHTML = 'Failed to load posts.';
-      }
-    })
-    .catch(() => {
-      document.getElementById('substack-posts').innerHTML = 'Error loading posts.';
-    });
-</script>
-
-
-
-    <!-- Lead magnet callout. Uses the .st-callout classes from the stylesheet. -->
-    <div class="st-callout">
-      <div class="st-icon-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="16" y1="13" x2="8" y2="13"/>
-          <line x1="16" y1="17" x2="8" y2="17"/>
-        </svg>
+    <span class="section-label">Where I've Been</span>
+    <h2>The Path Here Wasn't Linear</h2>
+    <p class="section-intro">Air Force flight line to Hawaiian island IT to MSSP director to enterprise security. Every stop shaped how I lead.</p>
+    <div class="journey-timeline">
+      <div class="journey-item current">
+        <div class="journey-date">Nov 2026 &mdash; Present</div>
+        <div class="journey-role">Director of Information Security</div>
+        <div class="journey-org">DBM Global &middot; Phoenix, AZ</div>
+        <div class="journey-detail">Leading security for a 4,000-person construction and engineering firm. Inherited the program, finding gaps, building new processes.</div>
       </div>
-      <div class="st-body">
-        <p class="st-eyebrow">Free for subscribers · Security Translated</p>
-        <p class="st-title">Get the Executive Briefing Template</p>
-        <p class="st-desc">
-          The one-pager I use to turn a security risk into a five-minute executive update.
-          Threat data into budget language: no buzzwords, no slide bloat.
-        </p>
-        <a class="st-cta" href="https://securitytranslated.substack.com/subscribe" target="_blank" rel="noopener">
-          Subscribe free
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </a>
-        <p class="st-fine">Takes 10 seconds. No vendor pitches. Unsubscribe any time.</p>
+      <div class="journey-item">
+        <div class="journey-date">2023 &mdash; 2026</div>
+        <div class="journey-role">Sr. IT Security Engineer &rarr; Director</div>
+        <div class="journey-org">Lumifi Cyber &middot; Scottsdale, AZ</div>
+        <div class="journey-detail">24/7 MDR provider serving 300+ global customers. SOC 2 and NIST 800-172 evidence, vulnerability management, incident response, penetration testing. Promoted to director.</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">2018 &mdash; 2023</div>
+        <div class="journey-role">Computer System Engineer</div>
+        <div class="journey-org">Hawai'i Preparatory Academy &middot; Kamuela, HI</div>
+        <div class="journey-detail">Sole security and IT engineer for 600 students and 150 staff. Built hybrid Azure AD, deployed EDR, MFA, SSO, VPN, and NAC from scratch.</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">2013 &mdash; 2023</div>
+        <div class="journey-role">Adjunct Professor &amp; Lecturer</div>
+        <div class="journey-org">Liberty University &middot; UH Maui College &middot; Excelsior College</div>
+        <div class="journey-detail">213+ credit hours taught across three universities. Cybersecurity, networking, ethical hacking, digital forensics. NSF-funded courses at UH Maui.</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">2013 &mdash; 2018</div>
+        <div class="journey-role">Founding Owner</div>
+        <div class="journey-org">Lana'i Computers LLC &middot; Hawaiian Islands</div>
+        <div class="journey-detail">IT consulting, pentesting, and security for rural nonprofits, banks, and small businesses across three islands. Seven contracted penetration tests.</div>
+      </div>
+      <div class="journey-item">
+        <div class="journey-date">2000 &mdash; 2006</div>
+        <div class="journey-role">Munitions Systems Specialist</div>
+        <div class="journey-org">U.S. Air Force &middot; Active Duty</div>
+        <div class="journey-detail">Six years active duty as an ammo troop. Earned a security clearance and learned what accountability actually means.</div>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ====== SPEAKING & PUBLICATIONS ====== -->
-<section id="speaking">
+<section class="section" id="expertise">
   <div class="container">
-    <span class="section-label">Speaking &amp; publications</span>
-    <h2 class="section-title">Publishing this since 2013.</h2>
-    <p class="section-subtitle">
-      The newsletter is the current form, not the start.
-    </p>
-
-    <div class="blog-grid stagger-children">
-
-      <a class="blog-card fade-up" href="https://youtu.be/qXWcfOwLaio" target="_blank" rel="noopener">
-        <span class="blog-date">2025 · Interview</span>
-        <h3>A Day in the Life: Cybersecurity</h3>
-        <p>CyberJitsu. What the work actually looks like, minus the keynote gloss.</p>
-        <span class="read-more">Watch</span>
-      </a>
-
-      <div class="blog-card fade-up">
-        <span class="blog-date">2024 &amp; 2025 · Speaking</span>
-        <h3>MSP / Customer Security Summit</h3>
-        <p>Compliance panel in 2024. CMMC compliance talk in 2025. Two years running.</p>
-      </div>
-
-      <div class="blog-card fade-up">
-        <span class="blog-date">2025 · Presentation</span>
-        <h3>Enterprise Cyber Resilience Strategy</h3>
-        <p>Presented to a peer cohort of security leaders, (ISC)&sup2; Cyber Leadership Program.</p>
-      </div>
-
-      <a class="blog-card fade-up" href="https://www.lumificyber.com/knowledge-center/webinars/incident-response-plan/" target="_blank" rel="noopener">
-        <span class="blog-date">2023 · Webinar</span>
-        <h3>Creating an Effective Incident Response Plan</h3>
-        <p>The plan people actually run, not the one that sits in a binder.</p>
-        <span class="read-more">Watch</span>
-      </a>
-
-      <a class="blog-card fade-up" href="https://eforensicsmag.com" target="_blank" rel="noopener">
-        <span class="blog-date">2013 · Published</span>
-        <h3>Steganography: The Art of Hidden Data in Plain Sight</h3>
-        <p>Feature article, eForensics Magazine.</p>
-        <span class="read-more">eForensics Magazine</span>
-      </a>
-
-      <a class="blog-card fade-up" href="https://eforensicsmag.com" target="_blank" rel="noopener">
-        <span class="blog-date">2013 · Published</span>
-        <h3>12 Open-Source Linux Forensic Tools</h3>
-        <p>Feature article, eForensics Magazine.</p>
-        <span class="read-more">eForensics Magazine</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<hr class="section-divider">
-
-<!-- ====== SKILLS & CERTS ====== -->
-<section id="skills">
-  <div class="container">
-    <span class="section-label">Capabilities</span>
-    <h2 class="section-title">What I bring.</h2>
-    <p class="section-subtitle">
-      Not a list of technologies I've touched. These are the tools I've used to close audit
-      findings, cut standing privileged access, and defend production.
-    </p>
-    <div class="skills-grid stagger-children">
-
-      <div class="skill-card fade-up">
+    <span class="section-label">What I Bring</span>
+    <h2>Areas of Impact</h2>
+    <p class="section-intro">Not just a checklist of tools. These are the areas where I create real, measurable impact.</p>
+    <div class="expertise-grid">
+      <div class="expertise-card">
         <h3>Identity &amp; Access Management</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Entra ID</span>
-          <span class="skill-tag">SAML</span>
-          <span class="skill-tag">OIDC</span>
-          <span class="skill-tag">SCIM</span>
-          <span class="skill-tag">SSO</span>
-          <span class="skill-tag">MFA</span>
-          <span class="skill-tag">PAM</span>
-          <span class="skill-tag">RBAC</span>
-          <span class="skill-tag">JIT Provisioning</span>
-          <span class="skill-tag">Identity Lifecycle</span>
-          <span class="skill-tag">Least Privilege</span>
-        </div>
+        <p class="expertise-tools">Azure Entra ID &middot; SAML &middot; OIDC &middot; Okta &middot; CyberArk &middot; Delinea</p>
       </div>
-
-      <div class="skill-card fade-up">
+      <div class="expertise-card">
         <h3>Security Operations</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Microsoft Sentinel</span>
-          <span class="skill-tag">Defender XDR</span>
-          <span class="skill-tag">EDR</span>
-          <span class="skill-tag">DLP</span>
-          <span class="skill-tag">Microsoft Purview</span>
-          <span class="skill-tag">KQL</span>
-          <span class="skill-tag">Incident Response</span>
-          <span class="skill-tag">Vuln Management (Tenable)</span>
-        </div>
+        <p class="expertise-tools">Microsoft Sentinel &middot; KQL &middot; SOAR &middot; Incident Response &middot; Threat Hunting</p>
       </div>
-
-      <div class="skill-card fade-up">
-        <h3>Compliance &amp; Frameworks</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">SOC 2 Type II</span>
-          <span class="skill-tag">NIST 800-171</span>
-          <span class="skill-tag">HIPAA</span>
-          <span class="skill-tag">CMMC Level 2</span>
-          <span class="skill-tag">GDPR</span>
-          <span class="skill-tag">FERPA</span>
-          <span class="skill-tag">COPPA</span>
-          <span class="skill-tag">CIS Controls</span>
-        </div>
+      <div class="expertise-card">
+        <h3>Compliance &amp; GRC</h3>
+        <p class="expertise-tools">SOC 2 &middot; ISO 27001 &middot; NIST CSF &middot; CMMC &middot; FedRAMP &middot; HIPAA</p>
       </div>
-
-      <div class="skill-card fade-up">
-        <h3>Device &amp; Endpoint Security</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Microsoft Intune</span>
-          <span class="skill-tag">Jamf Pro</span>
-          <span class="skill-tag">Sophos</span>
-          <span class="skill-tag">Conditional Access</span>
-          <span class="skill-tag">Device Posture</span>
-        </div>
+      <div class="expertise-card">
+        <h3>Device &amp; Endpoint</h3>
+        <p class="expertise-tools">Intune &middot; JAMF &middot; CrowdStrike &middot; SentinelOne &middot; MDM &middot; Conditional Access</p>
       </div>
-
-      <div class="skill-card fade-up">
-        <h3>Zero Trust &amp; Network Security</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Cloudflare</span>
-          <span class="skill-tag">Tailscale</span>
-          <span class="skill-tag">ZTNA</span>
-          <span class="skill-tag">Firewalls</span>
-        </div>
+      <div class="expertise-card">
+        <h3>Zero Trust Architecture</h3>
+        <p class="expertise-tools">Tailscale &middot; Zscaler &middot; Microsegmentation &middot; Device Posture &middot; ZTNA</p>
       </div>
-
-      <div class="skill-card fade-up">
-        <h3>Cloud Platforms</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Microsoft Azure</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Microsoft 365</span>
-          <span class="skill-tag">Google Workspace</span>
-        </div>
+      <div class="expertise-card">
+        <h3>Cloud Security</h3>
+        <p class="expertise-tools">Azure &middot; AWS &middot; GCP &middot; CSPM &middot; Container Security &middot; IaC Scanning</p>
       </div>
-
-      <div class="skill-card fade-up">
+      <div class="expertise-card">
         <h3>Scripting &amp; Automation</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Bash</span>
-          <span class="skill-tag">PowerShell</span>
-          <span class="skill-tag">CI/CD</span>
-        </div>
+        <p class="expertise-tools">Python &middot; PowerShell &middot; Bash &middot; Terraform &middot; Microsoft Graph API</p>
       </div>
-
-      <div class="skill-card fade-up">
+      <div class="expertise-card">
         <h3>Penetration Testing</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Kali Linux</span>
-          <span class="skill-tag">Metasploit</span>
-          <span class="skill-tag">Burp Suite</span>
-          <span class="skill-tag">Nmap</span>
-          <span class="skill-tag">Nessus</span>
-          <span class="skill-tag">OWASP ZAP</span>
-          <span class="skill-tag">Wireshark</span>
-        </div>
+        <p class="expertise-tools">Kali &middot; Burp Suite &middot; Metasploit &middot; OWASP &middot; Web App Testing</p>
       </div>
-    </div>
-
-    <!-- Certifications. TODO: replace each href with its Credly badge URL. -->
-    <div class="certs-row fade-up">
-      <a href="https://www.linkedin.com/in/p-g-lopez/details/certifications/" class="cert-badge" target="_blank" rel="noopener">
-        <span class="cert-icon"></span> CISSP
-      </a>
-      <a href="https://www.linkedin.com/in/p-g-lopez/details/certifications/" class="cert-badge" target="_blank" rel="noopener">
-        <span class="cert-icon"></span> GCPN
-      </a>
-      <a href="https://www.linkedin.com/in/p-g-lopez/details/certifications/" class="cert-badge" target="_blank" rel="noopener">
-        <span class="cert-icon"></span> GFACT
-      </a>
-      <a href="https://www.linkedin.com/in/p-g-lopez/details/certifications/" class="cert-badge" target="_blank" rel="noopener">
-        <span class="cert-icon"></span> CHFI
-      </a>
-      <a href="https://www.linkedin.com/in/p-g-lopez/details/certifications/" class="cert-badge" target="_blank" rel="noopener">
-        <span class="cert-icon"></span> CEH
-      </a>
-      <a href="https://www.linkedin.com/in/p-g-lopez/details/certifications/" class="cert-badge" target="_blank" rel="noopener">
-        <span class="cert-icon"></span> CompTIA Network+
-      </a>
-    </div>
-
-    <!-- Education -->
-    <div class="certs-row fade-up">
-      <span class="cert-badge">
-        <span class="cert-icon"></span> M.S. Information Security &amp; Assurance · Western Governors University
-      </span>
-      <span class="cert-badge">
-        <span class="cert-icon"></span> B.S. Computer &amp; Information Technology · University of Maryland
-      </span>
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ====== PROJECTS ====== -->
-<section id="projects">
+<section class="section" id="work">
   <div class="container">
-    <span class="section-label">Projects</span>
-    <h2 class="section-title">What I've built.</h2>
-    <p class="section-subtitle">Proof of work. Not slide decks.</p>
-
-    <div class="projects-grid stagger-children">
-
-      <div class="project-card fade-up">
-        <div class="project-card-body">
-          <span class="project-type">AI Security</span>
-          <h3>Agentic LLM Threat Model &amp; Security Architecture</h3>
-          <p>
-            Threat model covering 23 attack vectors across 4 layers. Mitigations for all 10 OWASP
-            LLM risks. MCP security layer with identity propagation, context isolation, and tiered
-            sandboxing. Circuit breakers and scoped execution tokens for the agentic loop.
-          </p>
-          <div class="project-tags">
-            <span>Threat Modeling</span>
-            <span>OWASP LLM Top 10</span>
-            <span>MCP</span>
-            <span>Agentic AI</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/cibercazadora/llm-security-lab" class="project-link" target="_blank" rel="noopener">
-              <svg><use href="#icon-github"/></svg>
-              GitHub repo
-            </a>
-          </div>
-        </div>
+    <span class="section-label">Featured Work</span>
+    <h2>Open Source &amp; Lab Projects</h2>
+    <p class="section-intro">Personal labs and open-source projects. Company work stays confidential.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">Identity Engineering</span>
+        <h3>JML Identity Lifecycle Automation</h3>
+        <p>Joiner-mover-leaver automation using Python and Microsoft Graph API. Handles provisioning, role changes, and offboarding.</p>
+        <a href="https://github.com/cibercazadora/jml-identity-automation" class="project-link" target="_blank" rel="noopener">
+          <svg class="btn-icon"><use href="#icon-github"/></svg>
+          View on GitHub
+          <svg class="btn-icon btn-icon-arrow"><use href="#icon-arrow"/></svg>
+        </a>
       </div>
-
-      <div class="project-card fade-up">
-        <div class="project-card-body">
-          <span class="project-type">Identity Engineering</span>
-          <h3>Identity Lifecycle &amp; Access Automation</h3>
-          <p>
-            JML automation with Python and Microsoft Graph. Okta and OIDC federation lab in Gitea.
-            Conditional access and device posture policies in Entra ID and Intune. Automated access
-            reviews via Graph API.
-          </p>
-          <div class="project-tags">
-            <span>Python</span>
-            <span>Microsoft Graph</span>
-            <span>Okta</span>
-            <span>Entra ID</span>
-            <span>Intune</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/cibercazadora/jml-identity-automation" class="project-link" target="_blank" rel="noopener">
-              <svg><use href="#icon-github"/></svg>
-              JML automation
-            </a>
-            <a href="https://github.com/cibercazadora/okta-gitea-oidc-lab" class="project-link" target="_blank" rel="noopener">
-              <svg><use href="#icon-github"/></svg>
-              OIDC federation lab
-            </a>
-          </div>
-        </div>
+      <div class="project-card">
+        <span class="project-tag">Zero Trust</span>
+        <h3>Okta + OIDC Federation Lab</h3>
+        <p>OIDC federation between Okta and Gitea. Covers identity provider setup, token flows, and SSO configuration.</p>
+        <a href="https://github.com/cibercazadora/okta-gitea-oidc-lab" class="project-link" target="_blank" rel="noopener">
+          <svg class="btn-icon"><use href="#icon-github"/></svg>
+          View on GitHub
+          <svg class="btn-icon btn-icon-arrow"><use href="#icon-arrow"/></svg>
+        </a>
       </div>
-
-      <div class="project-card fade-up">
-        <div class="project-card-body">
-          <span class="project-type">Compliance Automation</span>
-          <h3>Continuous Compliance Pipeline</h3>
-          <p>
-            Automated evidence collection from cloud, IdP, CI/CD, and runtime, mapped directly to
-            control frameworks. No more screenshot-driven audits.
-          </p>
-          <div class="project-tags">
-            <span>CI/CD</span>
-            <span>Cloud</span>
-            <span>IdP</span>
-            <span>Evidence Automation</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/cibercazadora/continuous-compliance-pipeline" class="project-link" target="_blank" rel="noopener">
-              <svg><use href="#icon-github"/></svg>
-              GitHub repo
-            </a>
-          </div>
-        </div>
+      <div class="project-card">
+        <span class="project-tag">Infrastructure as Code</span>
+        <h3>IAM Terraform Blueprints</h3>
+        <p>Reusable Terraform modules for IAM across Azure and AWS. Conditional access policies, role definitions, and guardrails.</p>
+        <a href="https://github.com/cibercazadora/iam-terraform-blueprints" class="project-link" target="_blank" rel="noopener">
+          <svg class="btn-icon"><use href="#icon-github"/></svg>
+          View on GitHub
+          <svg class="btn-icon btn-icon-arrow"><use href="#icon-arrow"/></svg>
+        </a>
       </div>
-
-    </div>
-
-    <!-- In-progress work, kept separate so finished work reads as finished -->
-    <span class="section-label" style="margin-top:2.5rem; display:block;">Currently building</span>
-    <div class="projects-grid stagger-children">
-
-      <div class="project-card fade-up">
-        <div class="project-card-body">
-          <span class="project-type">AI Governance</span>
-          <h3>NIST AI RMF &amp; Prompt Injection Defenses</h3>
-          <p>
-            Full NIST AI RMF implementation: Govern, Map, Measure, Manage across 12 documented
-            activities. Prompt injection defenses using canary tokens, instruction hierarchy, and
-            dual-LLM sanitization. Human-in-the-loop guardrails with fail-closed timeouts.
-          </p>
-          <div class="project-tags">
-            <span>NIST AI RMF</span>
-            <span>Prompt Injection</span>
-            <span>Guardrails</span>
-            <span>HITL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-card-body">
-          <span class="project-type">Zero Trust</span>
-          <h3>Tailscale ZTNA Home Network Lab</h3>
-          <p>
-            Zero trust network access using Tailscale. Identity-based access control, no VPNs, no
-            exposed ports.
-          </p>
-          <div class="project-tags">
-            <span>Tailscale</span>
-            <span>ZTNA</span>
-            <span>Network Segmentation</span>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ====== EXPERIENCE ====== -->
-<section id="experience">
+<section class="section section-alt" id="writing">
   <div class="container">
-    <span class="section-label">Experience</span>
-    <h2 class="section-title">Where I've been.</h2>
-    <p class="section-subtitle">
-      I've been the only security person in the room. I've also been the one explaining the risk
-      to leadership while the team builds. Selected roles below: the military years and the last
-      decade. Earlier work was in other fields.
-    </p>
-    <p>
-      <a href="https://raw.githubusercontent.com/cibercazadora/cibercazadora.github.io/main/Priscilla_Lopez_Resume.pdf"
-         class="btn btn-secondary" style="margin-top: 0.5rem;">Download resume (PDF)</a>
-    </p>
-
-    <div class="timeline">
-
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">April 2024 &ndash; Present</div>
-        <h3>Director of Information Security</h3>
-        <div class="company">Lumifi Cyber · Scottsdale, AZ</div>
-        <p>
-          Built the security program from zero across nine domains: GRC, vulnerability management,
-          IAM, endpoint security, product security, infrastructure security, third-party risk,
-          incident response, and disaster recovery. SOC 2 Type II, HIPAA, and NIST 800-171 with
-          zero major findings. Drove CMMC Level 2 to 95% alignment on first assessment after a
-          mid-cycle revision, with minimal consultant support. Led a lean team through 174% company
-          growth while developing a junior hire. Audit pass rate went from 82% to 100%. Eliminated
-          96% of standing privileged access. Zero data breaches in three years. Built the Trust
-          Center answering 100+ client security questionnaires a year.
-        </p>
+    <span class="section-label">Writing &amp; Community</span>
+    <h2>Where I Show Up</h2>
+    <div class="writing-grid">
+      <div class="writing-featured">
+        <h3>Security Translated</h3>
+        <p class="writing-tagline">Cybersecurity for the people who build it and the people who fund it.</p>
+        <p>A newsletter that bridges the executive suite and the engineering floor. Every issue covers real implementation, risk quantification, and security strategy without the jargon walls or vendor fluff. Leadership gets business impact. Practitioners get configs and code.</p>
+        <a href="https://securitytranslated.substack.com" class="btn btn-primary" target="_blank" rel="noopener">Subscribe Free</a>
       </div>
-
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">April 2023 &ndash; April 2024</div>
-        <h3>Senior IT Security Engineer</h3>
-        <div class="company">Lumifi Cyber</div>
-        <p>
-          Walked into a security program that existed on paper but barely held up under scrutiny.
-          Rebuilt vulnerability management, risk operations, and compliance readiness into workflows
-          that survived the first SOC 2 Type II and NIST 800-171 audits with zero major findings.
-          Authored 37 framework-mapped policies. Catalyzed SAST and DAST into CI/CD. Promoted to Director in under a year, skipping Manager.
-        </p>
+      <div>
+        <ul class="community-list">
+          <li><span class="community-highlight">WiCyS CTF 2022</span> &mdash; 13th out of 721 competitors</li>
+          <li><span class="community-highlight">CyberPatriots Mentor</span> &mdash; Air Force Association youth cyber program</li>
+          <li><span class="community-highlight">213+ Credit Hours Taught</span> &mdash; Cybersecurity, networking, forensics across 3 universities</li>
+          <li><span class="community-highlight">SANS Community CTFs</span> &mdash; 6 competitions, Holiday Hack Challenge, Exodus Adventure CTF</li>
+          <li><span class="community-highlight">NSF Grant Researcher</span> &mdash; Funded cybersecurity curriculum at UH Maui College</li>
+          <li><span class="community-highlight">Hack The Box &amp; TryHackMe</span> &mdash; Active practice, offense skills sharpening</li>
+          <li><span class="community-highlight">Women in Technology</span> &mdash; After-school mentorship program, Hawai'i</li>
+        </ul>
       </div>
-
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2013 &ndash; 2023, concurrent</div>
-        <h3>Adjunct Professor &amp; Lecturer</h3>
-        <div class="company">UH Maui College · Liberty University · Excelsior College</div>
-        <p>
-          Taught cybersecurity, digital forensics, ethical hacking, Python, e-commerce, and networking across
-          three universities for ten concurrent years, alongside full-time work. Designed hands-on
-          labs with AWS Workspaces, VMware, and SEED Labs. Earned the 2015 Instructor Excellence
-          Award at Liberty University and led NSF grant-funded cybersecurity cohorts at the
-          University of Hawai'i. This decade is why I explain risk differently than most leaders in
-          this field.
-        </p>
-      </div>
-
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2018 &ndash; 2023</div>
-        <h3>Computer Systems Engineer</h3>
-        <div class="company">Hawaii Preparatory Academy</div>
-        <p>
-          Main IT modernization driver for a K-12 campus of 600 students and 150 staff: infrastructure, security,
-          endpoints, budget, vendors, compliance, and automation. Completed a school-wide LMS and
-          SIS rollout in six months against a twelve-month industry average. Led GDPR readiness in
-          2018 for an international parent community. Cut malware incidents in half, raised phishing
-          reporting and awareness. Compliance across PCI SAQ, GDPR, COPPA, CIPA, and HIPAA.
-        </p>
-      </div>
-
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2013 &ndash; 2018</div>
-        <h3>Founding Owner &amp; Lead Technologist</h3>
-        <div class="company">Lana'i Computers LLC</div>
-        <p>
-          Founded and ran a solo IT and security consultancy for five years. Delivered seven
-          external and web application penetration tests for healthcare, legal, and retail clients
-          using Nessus, Kali Linux, and Burp Suite. Designed a HIPAA-compliant Windows Server and
-          Office 365 environment for nonprofit healthcare organization and stood up networking for local bank. Scoping, delivery,
-          reporting, and running the business: all of it me.
-        </p>
-      </div>
-
-      <div class="timeline-item fade-up">
-        <div class="timeline-date">2000 &ndash; 2006</div>
-        <h3>Staff Sergeant (E-5), Munitions Systems Specialist</h3>
-        <div class="company">U.S. Air Force, Active Duty</div>
-        <p>
-          Six years active duty with a Secret clearance. Directed 30+ munitions operations involving
-          missile systems valued at $100K+, with zero safety or compliance failures. Received audit
-          commendations for documentation accuracy and operational excellence. Managed scheduling
-          and mission readiness for a shop of 10+ personnel. Two Air Force Achievement Medals with
-          Oak Leaf Cluster, an Outstanding Unit Award, a Humanitarian Service Medal, and a National
-          Defense Service Medal. The accountability and integrity standard here is the one I still run security
-          programs by.
-        </p>
-          <div class="timeline-date">Prior Work to make ends meet</div>
-        <h3>Served in healthcare, utilities, and part-time primary school teaching </h3>
-        <div class="company">Lāna'i Community Hospital, Pacificorp, Waikoloa School</div>
-        <p>
-          Prior to building my career I had make ends meet for my family. I've worked as a Ward Clerk wearing multiple hats, administrative work for large utilities contract department, and Waikoloa School helping teachers with their young students. Each role contributed to the specialized and unique skillset I bring. 
-        </p>
-      </div>
-
     </div>
   </div>
 </section>
 
-<hr class="section-divider">
-
-<!-- ====== CONTACT ====== -->
-<section id="contact">
+<section class="section" id="contact">
   <div class="container">
-    <div class="contact-grid">
-      <div class="contact-text fade-up">
-        <span class="section-label">Let's build something.</span>
-        <h2 class="section-title">I'd rather build with you than talk at you.</h2>
-        <p>
-          Phoenix, Arizona.
-          <br><br>
-          <strong>Open to:</strong> security leadership roles, advisory work, and speaking.
-          <br><strong>Building:</strong> Security Translated — newsletter, templates, and
-          practitioner toolkits.
-          <br><strong>Not open to:</strong> unsolicited vendor pitches.
-        </p>
-      </div>
-
-      <div class="contact-links fade-up">
-
-        <a href="mailto:plopez@priscillalopez.com" class="contact-link">
-          <div>
-            <div class="link-label">Email</div>
-            <div class="link-value">plopez@priscillalopez.com</div>
-          </div>
+    <div class="contact-block">
+      <span class="section-label">Contact</span>
+      <h2>I'd rather build with you<br>than talk at you.</h2>
+      <p class="contact-desc">Open to advisory, consulting, speaking, and collaboration. If you have a security problem that needs an honest answer, reach out.</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/intheclouds4sure/" class="contact-link" target="_blank" rel="noopener">
+          <svg class="contact-icon"><use href="#icon-linkedin"/></svg>
+          LinkedIn
         </a>
-
-        <a href="https://linkedin.com/in/p-g-lopez" class="contact-link" target="_blank" rel="noopener">
-          <div>
-            <div class="link-label">LinkedIn</div>
-            <div class="link-value">linkedin.com/in/p-g-lopez</div>
-          </div>
+        <a href="mailto:priscilla@yourdomainhere.com" class="contact-link">
+          <svg class="contact-icon"><use href="#icon-mail"/></svg>
+          Email
         </a>
-
-        <a href="https://securitytranslated.substack.com/subscribe" class="contact-link" target="_blank" rel="noopener">
-          <div>
-            <div class="link-label">Newsletter</div>
-            <div class="link-value">Subscribe to Security Translated</div>
-          </div>
+        <a href="https://github.com/cibercazadora" class="contact-link" target="_blank" rel="noopener">
+          <svg class="contact-icon"><use href="#icon-github"/></svg>
+          GitHub
         </a>
-
-        <a href="https://linktr.ee/priscilla.lopez" class="contact-link" target="_blank" rel="noopener">
-          <div>
-            <div class="link-label">Booking &amp; speaker sheet</div>
-            <div class="link-value">linktr.ee/priscilla.lopez</div>
-          </div>
-        </a>
-
       </div>
     </div>
   </div>
 </section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <p class="footer-brand">Priscilla Lopez</p>
+      <p class="footer-copy">&copy; 2026 All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.section, .expertise-card, .project-card, .stat').forEach(el => {
+  el.classList.add('fade-up');
+  observer.observe(el);
+});
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 60 ? 'rgba(247, 250, 253, 0.97)' : 'rgba(247, 250, 253, 0.9)';
+});
+
+const toggle = document.getElementById('nav-toggle');
+const links = document.getElementById('nav-links');
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>
